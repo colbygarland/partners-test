@@ -51,6 +51,23 @@
         border-radius: 12px;
         padding: 16px;
       }
+      #slot {
+        display: grid;
+        gap: 24px;
+      }
+      .widget h3 {
+        margin: 0 0 8px;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #5b6170;
+      }
+      insurely-gallery-slide {
+        max-width: 260px;
+      }
+      #key-status {
+        font-size: 14px;
+      }
       #empty,
       #warning {
         padding: 12px;
@@ -87,19 +104,144 @@
           This page stands in for a partner's website. Widgets load from partners.insurely.ca, the same way they would on
           a real partner site.
         </p>
+        <p id="key-status" class="muted"></p>
       </div>
 
       <section class="box" id="slot">
         <!-- ▼ Paste a widget snippet from https://partners.insurely.ca below this line ▼ -->
         <script type="module" src="https://partners.insurely.ca/widgets.js"></script>
-        <insurely-quick-quote
-          partner-key="YOUR_PARTNER_KEY"
-          street="650 Larkspur Lane SW"
-          city="Calgary"
-          province="AB"
-          postal-code="T2R 1B4"
-          move-in-date="2026-11-01"
-        ></insurely-quick-quote>
+        <div class="widget">
+          <h3>Drop-in bar</h3>
+          <insurely-drop-in-bar
+            partner-key="YOUR_PARTNER_KEY"
+            street="650 Larkspur Lane SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2R 1B4"
+          ></insurely-drop-in-bar>
+        </div>
+        <div class="widget">
+          <h3>Quick quote</h3>
+          <insurely-quick-quote
+            partner-key="YOUR_PARTNER_KEY"
+            street="650 Larkspur Lane SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2R 1B4"
+            move-in-date="2026-11-01"
+          ></insurely-quick-quote>
+        </div>
+        <div class="widget">
+          <h3>Listing-aware bar</h3>
+          <insurely-listing-bar
+            partner-key="YOUR_PARTNER_KEY"
+            listing-type="rent"
+            property-type="condo"
+            street="650 Larkspur Lane SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2R 1B4"
+          ></insurely-listing-bar>
+        </div>
+        <div class="widget">
+          <h3>Gallery slide</h3>
+          <insurely-gallery-slide
+            partner-key="YOUR_PARTNER_KEY"
+            listing-type="sale"
+            property-type="condo"
+            street="650 Larkspur Lane SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2R 1B4"
+          ></insurely-gallery-slide>
+        </div>
+        <div class="widget">
+          <h3>Insurable badge</h3>
+          <insurely-badge
+            partner-key="YOUR_PARTNER_KEY"
+            street="14 Birchwood Trail"
+            city="Fort McMurray"
+            province="AB"
+            postal-code="T9K 0B1"
+          ></insurely-badge>
+        </div>
+        <div class="widget">
+          <h3>Monthly cost line</h3>
+          <insurely-cost-line
+            partner-key="YOUR_PARTNER_KEY"
+            street="650 Larkspur Lane SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2R 1B4"
+            product="condo"
+          ></insurely-cost-line>
+        </div>
+        <div class="widget">
+          <h3>Approval card</h3>
+          <insurely-approval-card
+            partner-key="YOUR_PARTNER_KEY"
+            first-name="Jordan"
+            last-name="Avery"
+            street="142 Aspen Hollow Way SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2Y 3K2"
+            closing-date="Nov 18, 2026"
+            mortgage="$412,000"
+          ></insurely-approval-card>
+        </div>
+        <div class="widget">
+          <h3>Closing file card</h3>
+          <insurely-closing-card
+            partner-key="YOUR_PARTNER_KEY"
+            first-name="Jordan"
+            last-name="Avery"
+            street="142 Aspen Hollow Way SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2Y 3K2"
+            closing-date="Nov 18, 2026"
+            possession="Nov 18, 2026, noon"
+            property-type="house"
+          ></insurely-closing-card>
+        </div>
+        <div class="widget">
+          <h3>Mortgage renewal review card</h3>
+          <insurely-renewal-card
+            partner-key="YOUR_PARTNER_KEY"
+            first-name="Jordan"
+            last-name="Avery"
+            street="142 Aspen Hollow Way SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2Y 3K2"
+            renewal-date="Mar 1, 2027"
+          ></insurely-renewal-card>
+        </div>
+        <div class="widget">
+          <h3>Owner portal tile</h3>
+          <insurely-owner-tile
+            partner-key="YOUR_PARTNER_KEY"
+            units="[{&quot;label&quot;:&quot;Unit 1204 · 650 Larkspur Lane SW&quot;,&quot;street&quot;:&quot;650 Larkspur Lane SW&quot;,&quot;city&quot;:&quot;Calgary&quot;,&quot;province&quot;:&quot;AB&quot;,&quot;postalCode&quot;:&quot;T2R 1B4&quot;,&quot;product&quot;:&quot;rented_condo&quot;}]"
+          ></insurely-owner-tile>
+        </div>
+        <div class="widget">
+          <h3>Moving card</h3>
+          <insurely-moving-card
+            partner-key="YOUR_PARTNER_KEY"
+          ></insurely-moving-card>
+        </div>
+        <div class="widget">
+          <h3>Proof of insurance at lease signing</h3>
+          <insurely-lease-card
+            partner-key="YOUR_PARTNER_KEY"
+            street="650 Larkspur Lane SW"
+            city="Calgary"
+            province="AB"
+            postal-code="T2R 1B4"
+            move-in-date="2026-11-01"
+          ></insurely-lease-card>
+        </div>
 
         <!-- ▲ End of the pasted snippet ▲ -->
         <p id="empty">
@@ -121,6 +263,13 @@
       const widgets = () => [...slot.querySelectorAll('*')].filter(el => el.localName.startsWith('insurely-'))
 
       document.getElementById('empty').hidden = widgets().length > 0
+
+      // Open the page as ?key=ipk_... to give every widget that partner key without editing this file.
+      const key = new URLSearchParams(location.search).get('key')
+      if (key) widgets().forEach(el => el.setAttribute('partner-key', key))
+      document.getElementById('key-status').textContent = key
+        ? `Using the partner key from the address bar (${key.slice(0, 8)}…).`
+        : 'No partner key yet: add ?key=YOUR_KEY to the address to test real prices.'
 
       // The widgets fire `insurely-quote` with each result. List them, newest first.
       const describe = result => {
