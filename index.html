@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Insurely widget test</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f5f7;
+        color: #1f2430;
+        font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      header {
+        background: #1f2430;
+        color: #fff;
+        padding: 14px 16px;
+        font-weight: 700;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 24px 16px 60px;
+        display: grid;
+        gap: 20px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      p {
+        margin: 0;
+      }
+      .muted {
+        color: #5b6170;
+      }
+      .box {
+        background: #fff;
+        border: 1px solid #dde0e6;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      #empty,
+      #warning {
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      #empty {
+        border: 1px dashed #b8bdc8;
+        color: #5b6170;
+      }
+      #warning {
+        background: #fdece8;
+        color: #9b2a14;
+      }
+      #log {
+        margin: 0;
+        padding-left: 20px;
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      #log:empty::before {
+        content: 'Nothing yet. Tap the button on the widget.';
+        margin-left: -20px;
+        color: #5b6170;
+        font-family: system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>Sample Partner Site</header>
+    <main>
+      <div>
+        <h1>Insurely widget test</h1>
+        <p class="muted">
+          This page stands in for a partner's website. Widgets load from partners.insurely.ca, the same way they would on
+          a real partner site.
+        </p>
+      </div>
+
+      <section class="box" id="slot">
+        <!-- ▼ Paste a widget snippet from https://partners.insurely.ca below this line ▼ -->
+
+        <!-- ▲ End of the pasted snippet ▲ -->
+        <p id="empty">
+          No widget yet. Copy a snippet from a card on https://partners.insurely.ca, swap in a real partner key, and paste
+          it into this file where the comment says.
+        </p>
+        <p id="warning" hidden></p>
+      </section>
+
+      <section class="box">
+        <h2>What came back</h2>
+        <ol id="log"></ol>
+      </section>
+    </main>
+
+    <script>
+      // Test helpers only; a partner page needs none of this.
+      const slot = document.getElementById('slot')
+      const widgets = () => [...slot.querySelectorAll('*')].filter(el => el.localName.startsWith('insurely-'))
+
+      document.getElementById('empty').hidden = widgets().length > 0
+
+      // The widgets fire `insurely-quote` with each result. List them, newest first.
+      const describe = result => {
+        if (Array.isArray(result)) return result.map(describe).join(' | ')
+        if (result.status === 'quoted') return `price: around $${Math.round(result.monthly)}/mo · ${result.quoteUrl}`
+        if (result.status === 'unable') return `can't quote (${result.reason}): ${result.message}`
+        return `error: ${result.message}`
+      }
+      document.addEventListener('insurely-quote', event => {
+        const item = document.createElement('li')
+        item.textContent = `${new Date().toLocaleTimeString()} · <${event.target.localName}> · ${describe(event.detail)}`
+        document.getElementById('log').prepend(item)
+      })
+
+      // If the widget script didn't load, the tags stay blank. Say so instead of leaving an empty box.
+      setTimeout(() => {
+        const missing = widgets().filter(el => !customElements.get(el.localName))
+        if (!missing.length) return
+        const warning = document.getElementById('warning')
+        warning.textContent = `The widget script didn't load, so <${missing[0].localName}> can't show. Check the <script> line in the snippet and the browser console.`
+        warning.hidden = false
+      }, 5000)
+    </script>
+  </body>
+</html>
